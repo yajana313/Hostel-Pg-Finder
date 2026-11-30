@@ -1928,6 +1928,208 @@ h5 {
 
 
 /* =========================================================
+   22b. REVIEWS
+   ========================================================= */
+
+.pg-reviews {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding-top: 11px;
+
+  border-top: 1px solid var(--border-soft);
+}
+
+.pg-reviews-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.pg-reviews-header h4 {
+  font-size: 0.95rem;
+}
+
+.pg-reviews-average {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--ink-soft);
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+}
+
+.star-rating-display {
+  display: inline-flex;
+
+  gap: 2px;
+}
+
+.star-rating-display svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.star-rating-display .star-filled {
+  color: var(--gold);
+}
+
+.star-rating-display .star-empty {
+  color: var(--border);
+}
+
+.pg-reviews-empty {
+  color: var(--ink-faint);
+
+  font-size: 0.78rem;
+}
+
+.pg-reviews-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  max-height: 220px;
+
+  overflow-y: auto;
+}
+
+.pg-review-item {
+  padding: 10px 12px;
+
+  background: var(--surface-alt);
+
+  border: 1px solid var(--border-soft);
+
+  border-radius: var(--radius-sm);
+
+  font-size: 0.78rem;
+}
+
+.pg-review-item-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 4px;
+
+  color: var(--ink);
+}
+
+.pg-review-item p {
+  color: var(--ink-soft);
+
+  line-height: 1.5;
+}
+
+.pg-review-delete {
+  margin-top: 6px;
+
+  color: var(--red);
+
+  background: none;
+
+  border: none;
+
+  padding: 0;
+
+  font-size: 0.7rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.pg-review-delete:hover {
+  text-decoration: underline;
+}
+
+.pg-review-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.pg-review-form label {
+  color: var(--ink);
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+}
+
+.star-rating-input {
+  display: flex;
+
+  gap: 4px;
+}
+
+.star-rating-btn {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  color: var(--border);
+
+  background: var(--surface-alt);
+
+  border: 1px solid var(--border-soft);
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.star-rating-btn svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.star-rating-btn-filled {
+  color: var(--gold);
+
+  background: var(--gold-tint);
+
+  border-color: var(--gold);
+}
+
+.pg-reviews-login-hint {
+  color: var(--ink-soft);
+
+  font-size: 0.78rem;
+}
+
+.pg-reviews-login-hint a {
+  color: var(--brand);
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
    23. AUTH / LOGIN / REGISTER
    ========================================================= */
 

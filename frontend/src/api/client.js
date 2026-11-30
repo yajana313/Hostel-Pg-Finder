@@ -4,6 +4,7 @@ const AUTH_API = "http://localhost:8081/api/auth";
 const ADMIN_API = "http://localhost:8081/api/admin";
 const PG_API = "http://localhost:8082/api/pgs";
 const COLLEGE_API = "http://localhost:8082/api/colleges";
+const REVIEW_API = "http://localhost:8082/api/reviews";
 
 function authHeaders(token) {
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
@@ -259,6 +260,38 @@ export async function deleteOwnerPG(token, id) {
   });
   if (!response.ok)
     throw new Error(await readErrorMessage(response, "Unable to delete this listing."));
+  return true;
+}
+
+// --------------------------------------------------
+// REVIEWS
+// --------------------------------------------------
+
+export async function getReviewsForPg(pgId) {
+  const response = await fetch(`${REVIEW_API}/pg/${pgId}`);
+  if (!response.ok) throw new Error("Unable to load reviews.");
+  const data = await response.json();
+  return Array.isArray(data) ? data : [];
+}
+
+export async function addReview(token, pgId, { rating, comment, reviewerName }) {
+  const response = await fetch(`${REVIEW_API}/pg/${pgId}`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ rating, comment, reviewerName }),
+  });
+  if (!response.ok)
+    throw new Error(await readErrorMessage(response, "Unable to submit your review."));
+  return response.json();
+}
+
+export async function deleteReview(token, id) {
+  const response = await fetch(`${REVIEW_API}/${id}`, {
+    method: "DELETE",
+    headers: authHeaders(token),
+  });
+  if (!response.ok)
+    throw new Error(await readErrorMessage(response, "Unable to delete this review."));
   return true;
 }
 
