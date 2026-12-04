@@ -11,7 +11,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/reviews")
-@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class ReviewController {
 
     private final ReviewService reviewService;
