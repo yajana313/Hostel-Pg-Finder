@@ -39,12 +39,18 @@ function normalizeName(name) {
     .trim();
 }
 
+// How many PGs to show on first load before "View All" is clicked —
+// keeps the initial browse view from feeling like a wall of cards.
+const PREVIEW_COUNT = 8;
+
 function HomePage() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const [pgs, setPgs] = useState([]);
   const [pgLoading, setPgLoading] = useState(true);
+  const [showAllPGs, setShowAllPGs] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const [searchLabel, setSearchLabel] = useState("");
   const [searchNote, setSearchNote] = useState("");
@@ -85,6 +91,7 @@ function HomePage() {
       return;
     }
 
+    setHasSearched(true);
     setPgLoading(true);
     setSearchNote("");
 
@@ -512,9 +519,46 @@ function HomePage() {
 
         {/* PG CARDS */}
         <PgGrid
-          pgs={pgs}
+          pgs={
+            !hasSearched && !showAllPGs
+              ? pgs.slice(0, PREVIEW_COUNT)
+              : pgs
+          }
           loading={pgLoading}
         />
+
+        {/* VIEW ALL / VIEW LESS */}
+        {!hasSearched &&
+          !pgLoading &&
+          pgs.length > PREVIEW_COUNT && (
+
+            <div className="listings-view-all">
+
+              {showAllPGs ? (
+
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setShowAllPGs(false)}
+                >
+                  View Less
+                </button>
+
+              ) : (
+
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setShowAllPGs(true)}
+                >
+                  View All PGs
+                </button>
+
+              )}
+
+            </div>
+
+          )}
 
       </section>
 

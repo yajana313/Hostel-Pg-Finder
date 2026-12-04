@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-import Navbar from "../components/Navbar";
+import Logo from "../components/Logo";
 import Footer from "../components/Footer";
-import { useAuth } from "../context/useAuth";
+import { useAdminAuth } from "../context/useAdminAuth";
 import {
   getAdminUsers,
   deleteAdminUser,
@@ -25,6 +25,7 @@ import {
   GraduationCapIcon,
   BriefcaseIcon,
   MapPinIcon,
+  LogoutIcon,
 } from "../components/icons";
 
 const EMPTY_PG_FORM = {
@@ -198,16 +199,21 @@ function UsersTable({ users, busyId, onDelete }) {
 }
 
 function AdminPage() {
-  const { user } = useAuth();
+  const { user, logout } = useAdminAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!user) {
-      navigate("/login");
+      navigate("/admin-login");
     } else if (user.role !== "ADMIN") {
       navigate("/");
     }
   }, [user, navigate]);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/admin-login");
+  };
 
   const [activeTab, setActiveTab] = useState("overview");
 
@@ -415,7 +421,23 @@ function AdminPage() {
 
   return (
     <div className="page">
-      <Navbar minimal />
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to="/" className="brand">
+            <Logo />
+            <span className="brand-text">
+              <strong>CampusNest</strong>
+              <small>Admin</small>
+            </span>
+          </Link>
+
+          <div className="site-header-actions">
+            <button className="btn btn-outline btn-sm" onClick={handleLogout}>
+              <LogoutIcon /> Log Out
+            </button>
+          </div>
+        </div>
+      </header>
 
       <section className="admin-page">
         <div className="admin-header">
