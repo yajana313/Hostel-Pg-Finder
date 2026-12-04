@@ -12,7 +12,4 @@ target/
 .DS_Store
 Thumbs.db
 
-# Local application configuration
-auth-service/src/main/resources/application.properties
-pg-service/src/main/resources/application.properties
 hs_err_pid*.log

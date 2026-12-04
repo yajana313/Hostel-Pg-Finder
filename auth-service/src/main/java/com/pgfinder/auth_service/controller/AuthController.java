@@ -23,7 +23,7 @@ import com.pgfinder.auth_service.service.AuthService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "${app.frontend-url:http://localhost:5173}")
 public class AuthController {
 
     private final AuthService authService;

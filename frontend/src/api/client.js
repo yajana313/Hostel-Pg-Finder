@@ -1,10 +1,14 @@
 // Central place for every backend call the UI makes.
-// Base URLs match the existing services — nothing here changes the backend.
-const AUTH_API = "http://localhost:8081/api/auth";
-const ADMIN_API = "http://localhost:8081/api/admin";
-const PG_API = "http://localhost:8082/api/pgs";
-const COLLEGE_API = "http://localhost:8082/api/colleges";
-const REVIEW_API = "http://localhost:8082/api/reviews";
+// Base URLs come from Vite env vars in production (set VITE_AUTH_API / VITE_PG_API
+// to the deployed services' public URLs); they fall back to localhost for local dev.
+const AUTH_BASE = import.meta.env.VITE_AUTH_API || "http://localhost:8081";
+const PG_BASE = import.meta.env.VITE_PG_API || "http://localhost:8082";
+
+const AUTH_API = `${AUTH_BASE}/api/auth`;
+const ADMIN_API = `${AUTH_BASE}/api/admin`;
+const PG_API = `${PG_BASE}/api/pgs`;
+const COLLEGE_API = `${PG_BASE}/api/colleges`;
+const REVIEW_API = `${PG_BASE}/api/reviews`;
 
 function authHeaders(token) {
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
